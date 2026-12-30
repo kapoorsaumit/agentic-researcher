@@ -1,0 +1,103 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Radar · Research inbox</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f6f7;color:#14233c;font:15px/1.5 "Segoe UI",sans-serif;--teal:#00786d;--line:#dce5e8}
+button,input,select,textarea,a{font:inherit;color:inherit}button,select,a{cursor:pointer}button,select,input,textarea,.link{border:1px solid #cfdcdf;background:white;border-radius:9px;padding:9px 14px;font-size:14px;font-weight:550}
+button:hover,a:hover{background:#e4f4f1;color:#00574f}button:disabled{opacity:.6}a{text-decoration:none;color:var(--teal)}svg{vertical-align:middle}h1,h2,h3,p{margin:0}small,.muted{font-size:13px;color:#56697b}
+body{display:grid;grid-template-columns:218px 1fr;height:100dvh;overflow:hidden}aside{display:flex;flex-direction:column;overflow:auto;background:#103441;color:#e0eff2;padding:26px 16px 18px}
+.logo{font-size:27px;letter-spacing:-1px;font-weight:650;color:white;padding:0 10px 28px;display:flex;align-items:center;gap:10px}
+aside button{display:flex;align-items:center;gap:12px;text-align:left;width:100%;padding:11px 13px;background:transparent;border:none;font-weight:500}
+aside button.on,aside button:hover{color:white;background:#255462}aside b{margin-left:auto;font-size:12px;color:#a8eee2}
+aside h3{font-size:13px;color:#a6c4cc;margin:30px 12px 8px}
+.dot{width:9px;height:9px;display:inline-block;border-radius:50%;flex-shrink:0;background:#45c9ae}
+.cut{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#bottom{margin-top:auto;padding-top:28px}#health{color:#b0cbd1;border-top:1px solid #38616d;margin-top:12px;padding:16px 10px 0;font-size:13px}
+main{min-width:0;display:flex;flex-direction:column;overflow:hidden}
+header,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{padding:24px 3%;justify-content:space-between}
+h1{font-size:29px;letter-spacing:-1px;line-height:1.25}header p{margin-top:5px}
+.primary{color:#fff;background:var(--teal);border-color:var(--teal)}.primary:hover{background:#00574f;color:white}
+section{margin:0 3% 24px;display:grid;grid-template-columns:minmax(330px,43%) 1fr;background:white;border:1px solid var(--line);border-radius:15px;min-height:0;flex:1;overflow:hidden}
+#inbox{display:flex;flex-direction:column;overflow:hidden;border-right:1px solid var(--line)}
+#list,article{overflow:auto;scrollbar-width:thin}#tools{display:flex;gap:8px;padding:16px;border-bottom:1px solid var(--line)}
+input{min-width:0;flex:1;font-weight:400;background:#f8fafb}
+.item{border:0;border-bottom:1px solid var(--line);padding:18px 22px;text-align:left;width:100%;border-radius:0}
+.item.on{background:#e6f6f2;box-shadow:inset 4px 0 var(--teal)}.item strong{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:16px;line-height:1.38;font-weight:600;margin:8px 0;overflow-wrap:anywhere}
+.meta{display:flex;gap:8px;align-items:center;font-size:12px;color:#516578}.meta span:last-child{margin-left:auto}
+.chip{font-size:12px;font-weight:600;background:#edf2f8;color:#425877;padding:3px 8px;border-radius:5px;display:inline-block;overflow-wrap:anywhere}
+.score{color:var(--teal);font-weight:650}
+article{padding:clamp(20px,3vw,50px);overflow-wrap:anywhere}
+article h2{font:normal clamp(25px,2.3vw,40px)/1.17 Georgia,serif;letter-spacing:-.55px;margin:18px 0}
+article p{white-space:pre-line;color:#354960;margin:12px 0;line-height:1.65}article h3{font-size:16px;margin:22px 0 10px}
+.note{background:#eef8f6;border-radius:12px;padding:16px 19px;margin:24px 0;color:#1a514d}
+.note p{margin:5px 0 0;font-size:14px}
+.evidence{display:block;border-bottom:1px solid var(--line);padding:10px 0}
+dialog{border:0;border-radius:16px;width:min(540px,94%);padding:26px;color:inherit}dialog::backdrop{background:#10273580}dialog h2{margin-bottom:18px}dialog p{margin:12px 0}
+textarea{width:100%;font-weight:400}#msg{position:fixed;bottom:22px;right:24px;color:white;background:#123f50;border-radius:10px;padding:12px 20px;max-width:85%;z-index:9}#msg:empty,.mobile{display:none}
+@media(max-width:1000px){body{grid-template-columns:184px 1fr}aside{padding:18px 8px}section{grid-template-columns:1fr}article{display:none}section.read article{display:block}section.read #inbox{display:none}.mobile{display:block}}
+@media(max-width:700px){body{display:flex;flex-direction:column}aside{display:block;flex-shrink:0;padding:8px}aside h3,#health{display:none}.logo{font-size:20px;padding:0 8px 6px}.logo svg{width:26px;height:26px}nav,#topics,#bottom{display:flex;overflow:auto;white-space:nowrap;padding:0;gap:4px}aside button{width:auto;font-size:13px;padding:7px 10px;flex-shrink:0}main{flex:1}header{padding:12px}h1{font-size:23px}header p{margin:0}section{margin-bottom:6px}header button{padding:6px 10px}}
+</style>
+<aside><div class="logo"><svg viewBox="0 0 40 40" width="38" height="38" fill="none" stroke="#78efcf" stroke-width="1.6"><circle cx="20" cy="20" r="18"/><circle cx="20" cy="20" r="11"/><path fill="#64e9c4" fill-opacity=".28" d="M20 20L20 2A18 18 0 0 1 36 12Z"/><circle cx="20" cy="20" r="2" fill="white"/><circle cx="10" cy="27" r="2"/></svg>Radar</div>
+<nav id="nav"></nav><h3>Following</h3><div id="topics"></div>
+<div id="bottom"><button onclick="settings()">＋ Choose topics</button><button onclick="coverage()">◎ Source status</button><button onclick="notify()">◉ Notifications</button><div id="health"></div></div></aside>
+<main><header><div><h1 id="head">Research inbox</h1><p class="muted" id="date">Loading public feed…</p></div><div class="row"><button onclick="daily()">Daily brief</button><button id="scan" class="primary" onclick="post('/scan',{})">↻ Refresh</button></div></header>
+<section id="desk"><div id="inbox"><div id="tools"><input id="search" type="search" placeholder="Search findings" aria-label="Search findings" oninput="render(true)"><select id="sort" aria-label="Sort by" onchange="render(true)"><option>Priority</option><option>Newest</option></select></div><div id="list"></div></div>
+<article id="story"></article></section></main>
+<dialog id="modal"><button style="float:right" onclick="$('modal').close()">Close</button><div id="panel"></div></dialog><div id="msg" role="status"></div>
+<script src="browser.js"></script><script>
+const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),clock=t=>new Date(t*1000).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}),link=(x,label)=>'<a target="_blank" rel="noreferrer" href="'+esc(x.url)+'">'+esc(label)+' ↗</a>'
+let data={items:[],topics:[],alerts:[]},mode='Inbox',topic='',visible=[],sel='',timer,limit=50
+function toast(s){$('msg').textContent=s;clearTimeout(timer);timer=setTimeout(()=>$('msg').textContent='',5000)}
+async function refresh(force=false){
+try{let r=await fetch('./feed.json',{cache:'no-cache'});raw=await r.json();let d=personalize(),changed=force||d.last!==data.last||data.busy!==d.busy;data=d
+$('scan').disabled=d.busy;$('scan').textContent=d.busy?'Scanning…':'↻ Refresh'
+$('health').innerHTML='<i class="dot"></i> '+(d.busy?'Scanning now':'Hourly scans')+'<br>'+'GitHub Pages'
+$('date').textContent=d.items.length+' findings · '+(d.busy?'Scanning sources…':d.last?'Updated '+new Date(d.last*1000).toLocaleString():'Waiting for first scan')
+if(changed)render()
+let seen=Number(localStorage.radarSeen||0)
+for(let a of d.alerts)if(a.t>seen&&Date.now()/1000-a.t<3600){toast(a.title);if(localStorage.radarPing=='on'&&window.Notification?.permission=='granted')new Notification('Radar · High priority',{body:a.title,tag:a.id})}
+if(d.alerts.length)localStorage.radarSeen=d.alerts[0].t
+}catch(e){$('date').textContent='Connection lost · Refresh to retry';$('health').textContent='Offline';console.error(e)}}
+function change(m,t=''){mode=m;topic=t;sel='';$('search').value='';$('desk').classList.remove('read');render(true)}
+function age(t){let h=Math.max(0,(Date.now()/1000-t)/3600);return h<1?Math.floor(h*60)+'m ago':h<24?Math.floor(h)+'h ago':Math.floor(h/24)+'d ago'}
+function render(reset=false){
+if(reset){limit=50;$('list').scrollTop=0}
+let all=data.items,groups={Inbox:all,Opportunities:all.filter(x=>x.keyword),Saved:all.filter(x=>x.action=='saved'),Alerts:all.filter(x=>data.alerts.some(a=>a.url==x.url))}
+$('nav').innerHTML=Object.entries(groups).map(([k,v],i)=>'<button class="'+(mode==k&&!topic?'on':'')+'" onclick="change(\''+k+'\')">'+['▤','◇','☆','◉'][i]+' '+k+' <b>'+v.length+'</b></button>').join('')
+$('topics').innerHTML=[...data.topics,'India policy'].map((t,i)=>'<button class="'+(t==topic?'on':'')+'" onclick="change(\'Inbox\',this.textContent)"><i class="dot" style="background:hsl('+((155+i*47)%360)+' 68% 72%)"></i><span class="cut">'+esc(t)+'</span></button>').join('')
+$('head').textContent=topic||(mode=='Inbox'?'Research inbox':mode)
+let q=$('search').value.toLowerCase()
+visible=groups[mode].filter(x=>(!topic||x.topic==topic)&&[x.title,x.body,x.source,x.topic].join(' ').toLowerCase().includes(q))
+if($('sort').value=='Newest')visible.sort((a,b)=>b.t-a.t)
+let id=visible.findIndex(x=>x.url==sel)
+if(id<0)id=0
+sel=visible[id]?.url||''
+$('list').innerHTML=visible.slice(0,limit).map((x,i)=>'<button class="item '+(id==i?'on':'')+'" onclick="pick('+i+')"><div class="meta">'+esc(x.source)+' · '+age(x.t)+'<span class="score">'+x.score+' / 100</span></div><strong>'+esc(x.title)+'</strong><span class="chip">'+esc(x.topic)+'</span> '+(x.action=='saved'?'★ ':'')+'<small>'+(x.related.length?' +'+x.related.length+' related':'')+'</small></button>').join('')+(visible.length>limit?'<button onclick="limit+=50;render()">Show more</button>':'')
+if(!visible.length)$('list').innerHTML='<div style="padding:26px">'+(data.busy?'Collecting findings…':mode=='Alerts'?'No high-priority alerts yet.':mode=='Saved'?'Save a finding to revisit it here.':'No matches. Try another topic or check source status.')+'</div>'
+detail(visible[id])
+}
+function pick(i){sel=visible[i].url;$('desk').classList.add('read');render();$('story').scrollTop=0}
+function detail(x){
+if(!x){$('story').innerHTML='';$('desk').classList.remove('read');return}
+let action=x.keyword?'Check the organizer, application deadline and eligibility before investing time.':x.source=='GitHub'?'Read the README and license. Compare one feature with a tool you already use.':x.source=='PIB'||x.topic=='India policy'?'Check the ministry notice for the effective date and who qualifies.':'Open the original source and identify one concrete claim to check against independent reporting.'
+$('story').innerHTML='<button class="mobile" onclick="$(\'desk\').classList.remove(\'read\')">← Back to inbox</button><div class="row"><span class="chip">'+esc(x.topic)+'</span><small>'+esc(x.source)+' · '+new Date(x.t*1000).toLocaleString()+'</small></div><h2>'+esc(x.title)+'</h2>'+
+(x.body&&!x.body.startsWith(x.title)?'<p>'+esc(x.body)+'</p>':'')+link(x,'Read original')+
+'<div class="note"><b>Why this surfaced · '+x.score+'/100</b><p>Found under “'+esc(x.topic)+'” · '+age(x.t)+'. '+(x.keyword?'The headline mentions “'+esc(x.keyword)+'”. ':'')+(x.related.length?x.related.length+' other channels have overlapping headline terms.':'No matching headlines on other channels.')+' Your feedback adds '+x.bias+' points.</p><small>Priority estimate only. Claims are unverified.</small></div>'+
+'<h3>'+(x.note?'Local model suggestion':'Suggested next step')+'</h3><p>'+esc(x.note||action)+'</p><div class="row">'+['saved','useful','hidden'].map((a,i)=>'<button class="'+(x.action==a?'primary':'')+'" onclick="react(\''+a+'\')">'+(x.action==a?['★ Saved','✓ Useful',''][i]:['☆ Save','Useful','Hide'][i])+'</button>').join('')+'</div>'+
+'<h3>Related coverage</h3>'+x.related.map(y=>'<div class="evidence"><small>'+esc(y.source)+'</small><br>'+link(y,y.title)+'<p>'+esc(y.body.slice(0,210))+'</p></div>').join('')+(!x.related.length?'<small>No cross-platform match yet.</small>':'')+
+'<div style="margin-top:18px"><button onclick="discussion()">Compare sources for this topic</button></div><h3>Explore the conversation</h3><div class="row">'+Object.entries({'Reddit':'https://www.reddit.com/search/?q=','YouTube':'https://www.youtube.com/results?search_query=','Google':'https://www.google.com/search?q=','Instagram':'https://www.google.com/search?q=site%3Ainstagram.com+','GitHub':'https://github.com/search?q='}).map(([name,url])=>link({url:url+encodeURIComponent(x.topic)},name)).join(' ')+'</div><small>External searches. Instagram opens indexed posts on Google.</small>'
+}
+async function react(action){let x=visible.find(i=>i.url==sel);if(await post('/feedback',{url:x.url,topic:x.topic,action:x.action==action?'':action}))toast('Feedback updated')}
+function panel(title,s){$('panel').innerHTML='<h2>'+title+'</h2>'+s;$('modal').showModal()}
+function coverage(){let rows=data.report||[];panel('Source status','<p>Last scan · results within 14 days</p>'+rows.map(r=>'<div class="evidence">'+esc(r.source)+' · '+esc(r.topic)+'<br><small>'+esc(r.status)+' · '+r.count+' results</small></div>').join('')+['Reddit','YouTube','Instagram'].filter(s=>!rows.some(r=>r.source==s)).map(s=>'<p>'+s+' · External search only</p>').join(''))}
+function discussion(){
+let topic=visible.find(i=>i.url===sel).topic, rows=data.items.filter(y=>y.topic===topic).sort((a,b)=>b.t-a.t)
+let sources=[...new Set(rows.map(y=>y.source))]
+panel('Across sources','<p>'+esc(topic)+' · '+rows.length+' findings</p><small>Latest samples from the inbox. These may cover different events. Counts reflect collection limits, not public opinion.</small>'+sources.map(source=>{
+let group=rows.filter(y=>y.source===source)
+return '<h3 style="margin-top:20px">'+esc(source)+' · '+group.length+'</h3>'+group.slice(0,3).map(y=>'<div class="evidence">'+link(y,y.title)+'<br><small>'+age(y.t)+' · '+esc(y.body.slice(0,240))+'</small></div>').join('')
+}).join(''))
+}
+function daily(){let seen=new Set(),v=data.items.filter(x=>Date.now()/1000-x.t<86400&&!seen.has(x.topic)&&seen.add(x.topic));panel('Today’s brief','<p>Highest priority per topic over the last 24 hours</p>'+ (v.map(x=>'<div class="evidence"><small>'+esc(x.topic)+' · '+esc(x.source)+'</small><br>'+link(x,x.title)+'</div>').join('')||'No recent findings.'))}
+async function notify(){if(localStorage.radarPing=='on'){localStorage.radarPing='off';return toast('Desktop alerts off')}if(window.Notification&&await Notification.requestPermission()=='granted'){localStorage.radarPing='on';toast('Desktop alerts on while this tab is open')}else toast('Notifications unavailable. Check browser permissions.')}
+refresh(true);setInterval(()=>refresh(),300000)
+</script></html>
